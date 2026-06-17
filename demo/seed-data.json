@@ -1,0 +1,73 @@
+{
+  "_meta": {
+    "description": "Beispieldaten für die StudyOS-Demo. Persona: Lena, 3. Semester Informatik.",
+    "note": "Daten beim Import relativ zu 'heute' verschieben, damit Termine/Deadlines immer aktuell wirken. 'dayOffset' = Tage ab heute (negativ = Vergangenheit).",
+    "version": 1
+  },
+  "user": {
+    "name": "Lena Beispiel",
+    "email": "demo@studyos.app",
+    "program": "Informatik B.Sc.",
+    "semester": 3,
+    "isDemo": true
+  },
+  "courses": [
+    { "id": "algo",  "name": "Algorithmen & Datenstrukturen", "shortName": "AlgoDat", "color": "#4F46E5", "room": "H1",    "lecturer": "Prof. Dr. Wagner" },
+    { "id": "db",    "name": "Datenbanken",                    "shortName": "DB",      "color": "#059669", "room": "E2.05", "lecturer": "Prof. Dr. Klein" },
+    { "id": "math",  "name": "Mathematik 3",                   "shortName": "Mathe 3", "color": "#DC2626", "room": "Audimax","lecturer": "Prof. Dr. Roth" },
+    { "id": "web",   "name": "Webentwicklung",                 "shortName": "Web",     "color": "#D97706", "room": "Lab 4", "lecturer": "M. Sc. Funke" }
+  ],
+  "timetable": [
+    { "courseId": "algo", "day": "Mon", "start": "08:15", "end": "09:45", "type": "Vorlesung" },
+    { "courseId": "math", "day": "Mon", "start": "10:15", "end": "11:45", "type": "Vorlesung" },
+    { "courseId": "db",   "day": "Tue", "start": "12:15", "end": "13:45", "type": "Vorlesung" },
+    { "courseId": "web",  "day": "Wed", "start": "14:15", "end": "15:45", "type": "Übung" },
+    { "courseId": "algo", "day": "Thu", "start": "10:15", "end": "11:45", "type": "Übung" },
+    { "courseId": "math", "day": "Fri", "start": "08:15", "end": "09:45", "type": "Übung" }
+  ],
+  "tasks": [
+    { "id": "t1", "courseId": "algo", "title": "Übungsblatt 5 abgeben", "dayOffset": 2,  "done": false, "priority": "high" },
+    { "id": "t2", "courseId": "db",   "title": "ER-Modell für Projekt zeichnen", "dayOffset": 4, "done": false, "priority": "medium" },
+    { "id": "t3", "courseId": "web",  "title": "Portfolio-Seite deployen", "dayOffset": 6, "done": false, "priority": "medium" },
+    { "id": "t4", "courseId": "math", "title": "Altklausuren rechnen", "dayOffset": -1, "done": true,  "priority": "low" },
+    { "id": "t5", "courseId": "algo", "title": "Vorlesung nachbereiten", "dayOffset": -3, "done": true,  "priority": "low" }
+  ],
+  "exams": [
+    { "id": "e1", "courseId": "db",   "title": "Klausur Datenbanken", "dayOffset": 12, "room": "E2.05", "durationMin": 90 },
+    { "id": "e2", "courseId": "math", "title": "Klausur Mathematik 3", "dayOffset": 21, "room": "Audimax", "durationMin": 120 }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "courseId": "algo",
+      "title": "O-Notation – Spickzettel",
+      "dayOffset": -5,
+      "pinned": true,
+      "content": "## Komplexitätsklassen\n\n- **O(1)** konstant – Array-Zugriff\n- **O(log n)** Binäre Suche\n- **O(n)** lineare Suche\n- **O(n log n)** Mergesort, Heapsort\n- **O(n²)** Bubblesort, naive Paare\n\n> Merke: bei verschachtelten Schleifen über dieselbe Menge meist O(n²)."
+    },
+    {
+      "id": "n2",
+      "courseId": "db",
+      "title": "SQL JOINs",
+      "dayOffset": -8,
+      "pinned": false,
+      "content": "INNER JOIN = Schnittmenge.\nLEFT JOIN = alle links + passende rechts.\nBeispiel:\n```sql\nSELECT s.name, c.title\nFROM students s\nLEFT JOIN courses c ON c.id = s.course_id;\n```"
+    },
+    {
+      "id": "n3",
+      "courseId": "web",
+      "title": "Projekt-Ideen",
+      "dayOffset": -2,
+      "pinned": false,
+      "content": "- Demo-Seite mit Beispieldaten bauen\n- Live-ausprobieren-Button\n- Feature-Highlights mit Screenshots"
+    }
+  ],
+  "studyPlan": {
+    "generatedFromExams": true,
+    "sessions": [
+      { "courseId": "db",   "title": "DB lernen: Normalformen", "dayOffset": 5, "durationMin": 90,  "done": false },
+      { "courseId": "db",   "title": "DB lernen: Transaktionen", "dayOffset": 8, "durationMin": 90,  "done": false },
+      { "courseId": "math", "title": "Mathe: Integralrechnung",  "dayOffset": 14, "durationMin": 120, "done": false }
+    ]
+  }
+}
